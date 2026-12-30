@@ -1,6 +1,14 @@
 # Demo Trader
 
-A Turkish-language paper-trading prototype built with Next.js, React, TypeScript and Tailwind CSS. Explore stocks, maintain a watchlist and simulate purchases, sales and TRY/USD conversions. No real orders or money transfers are made.
+A Turkish-language paper-trading prototype built with Next.js, React, TypeScript and Tailwind CSS. Look up BIST and US stocks, keep a watchlist and simulate purchases, sales and TRY/USD conversions with a fictional balance. No real orders or money transfers are made.
+
+## Features
+
+- Search by symbol or company name across BIST and US stocks and ETFs, and pin favorites
+- Stock pages with price, daily change and a small chart of recent daily closes
+- Buy and sell by amount or by quantity, including fractional shares
+- Separate TRY and USD balances with conversion between them; the account starts with 100,000 TRY
+- Portfolio overview with unrealized profit and loss, and a history of trades
 
 ## Run locally
 
@@ -24,9 +32,9 @@ The build downloads Geist fonts from Google; an internet connection is required.
 ## How it works
 
 - React contexts manage the demo identity, portfolio, favorites and market state.
-- Browser localStorage persists the simulated portfolio and watchlist. The starting balance is fictional.
+- Browser localStorage persists the simulated portfolio and watchlist.
 - Next.js route handlers query Yahoo Finance's unofficial, keyless chart and search endpoints. Quote requests use concurrent fetching with per-result failure handling and a short in-memory cache.
-- Charts use daily closing data, not an exchange-grade live feed. Missing stock quotes are marked unavailable. Currency conversion can fall back to a hardcoded exchange rate when the provider is unavailable.
+- Prices and charts come from daily data, not an exchange-grade live feed. When a stock has no quote, it is marked unavailable and cannot be traded.
 
 Main paths:
 
@@ -38,14 +46,17 @@ Main paths:
 
 ## Important boundaries
 
-This is a local learning/demo project, not a brokerage, investment recommendation or production financial service. The login screen is a display-name preference, **not authentication**. Local data can be modified in browser tools and is not isolated by user identity; do not use it for sensitive information or real balances.
+This is a local learning/demo project, not a brokerage, investment recommendation or production financial service.
 
-The API routes have no production authentication, rate limiting or bounded cache eviction. Do not expose the app as a public service without additional controls. Availability, accuracy and permission to redistribute third-party market data must be evaluated separately. No exchange-data license is claimed.
+- **Prices may be delayed or stale.** Simulated orders fill immediately at the last fetched price, without fees or market-hours checks.
+- **The exchange rate can be a placeholder.** Until a USD/TRY quote arrives, or when the provider is unavailable, conversions and totals use a fixed rate of 40 without a warning.
+- **Data stays in one browser.** The login screen is a display-name preference, **not authentication**. All names share the same portfolio; clear the site data to start over. Do not use it for sensitive information or real balances.
+- **Not ready for public hosting.** The API routes have no authentication, rate limiting or bounded cache. Availability, accuracy and permission to redistribute third-party market data must be evaluated separately; no exchange-data license is claimed.
 
 ## Verification
 
-The `Checks` GitHub Actions workflow (`.github/workflows/checks.yml`) runs `npm run lint` and `npm run build`, which includes TypeScript compilation, on every push and pull request. There is not yet an automated trading-behavior or browser end-to-end test suite; passing a build does not validate financial correctness.
+The `Checks` GitHub Actions workflow (`.github/workflows/checks.yml`) runs `npm run lint` and `npm run build`, which includes TypeScript compilation, on every push and pull request. There is no automated trading-behavior or browser end-to-end test suite yet, so a successful build does not validate financial correctness.
 
 ## Authorship
 
-Enes Deniz built this demo by directing Claude Code; the commits carry `Co-Authored-By` trailers that name the agent.
+Enes Deniz built this demo by directing Claude Code; most commits carry `Co-Authored-By` trailers that name the agent.
